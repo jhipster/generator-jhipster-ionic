@@ -452,6 +452,9 @@ exports[`SubGenerator app of ionic JHipster blueprint > run > should succeed 1`]
   "../ionic4j/tsconfig.spec.json": {
     "stateCleared": "modified",
   },
+  "../ionic4j/vitest.config.mts": {
+    "stateCleared": "modified",
+  },
   ".editorconfig": {
     "stateCleared": "modified",
   },
@@ -938,6 +941,9 @@ exports[`SubGenerator app of ionic JHipster blueprint > with custom ionic path >
     "stateCleared": "modified",
   },
   "../ionic-app/tsconfig.spec.json": {
+    "stateCleared": "modified",
+  },
+  "../ionic-app/vitest.config.mts": {
     "stateCleared": "modified",
   },
   ".editorconfig": {

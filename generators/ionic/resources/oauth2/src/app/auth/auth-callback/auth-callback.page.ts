@@ -1,10 +1,11 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy } from '@angular/core';
 import { NavController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { AuthActions, IAuthAction, AuthService } from 'ionic-appauth';
 import { Subscription } from 'rxjs';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<p style="margin-left: 10px">Authorizing...</p>',
   standalone: true,
 })

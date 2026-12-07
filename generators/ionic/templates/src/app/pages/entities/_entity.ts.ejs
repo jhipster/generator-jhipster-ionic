@@ -16,7 +16,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 -%>
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { NavController, ToastController, Platform, IonItemSliding, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonItemOptions, IonItemOption, IonIcon, IonFab, IonFabButton, IonRefresher, IonRefresherContent, IonText, IonButtons, IonBackButton<%_ if (anyFieldHasImageContentType) { _%>, IonAvatar<%_ } _%> } from '@ionic/angular/standalone';
 import { filter, map } from 'rxjs/operators';
@@ -29,6 +29,7 @@ import { <%= entityAngularName %> } from './<%= entityFileName %>.model';
 import { <%= entityAngularName %>Service } from './<%= entityFileName %>.service';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'page-<%= entityFileName %>',
     templateUrl: '<%= entityFileName %>.html',
     standalone: true,

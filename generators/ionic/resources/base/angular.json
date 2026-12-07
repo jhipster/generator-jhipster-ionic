@@ -143,6 +143,7 @@
           "options": {
             "buildTarget": "app:build-test",
             "runner": "vitest",
+            "runnerConfig": "vitest.config.mts",
             "tsConfig": "tsconfig.spec.json"
           }
         },
