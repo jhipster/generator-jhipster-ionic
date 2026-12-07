@@ -11,9 +11,9 @@ export class AuthHttpService {
     private auth: AuthService,
   ) {}
 
-  public async request<T>(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, body?: any) {
+  public async request(method: 'GET' | 'POST' | 'PUT' | 'DELETE', url: string, body?: any) {
     const token: TokenResponse = await this.auth.getValidToken();
-    return this.requestor.xhr<T>({
+    return this.requestor.xhr({
       url,
       method,
       data: JSON.stringify(body),
