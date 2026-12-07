@@ -1,4 +1,4 @@
-import { USER_USERNAME, USER_PASSWORD } from '../support/config';
+import { credentials } from '../support/config';
 
 describe('App', () => {
   describe('default screen', () => {
@@ -9,7 +9,7 @@ describe('App', () => {
   });
 
   it('entrypoint should redirect to home when logged in', () => {
-    cy.login(USER_USERNAME, USER_PASSWORD);
+    credentials().then(({ username, password }) => cy.login(username, password));
     cy.visit('/');
     cy.url().should('eq', Cypress.config().baseUrl + 'tabs/home');
   });

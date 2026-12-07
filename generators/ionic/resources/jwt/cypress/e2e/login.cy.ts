@@ -1,5 +1,5 @@
 import { LoginPage } from '../support/pages/login.po';
-import { ADMIN_USERNAME, ADMIN_PASSWORD, USER_USERNAME, USER_PASSWORD } from '../support/config';
+import { credentials } from '../support/config';
 
 describe('Login', () => {
   const loginPage = new LoginPage();
@@ -16,21 +16,21 @@ describe('Login', () => {
   it('should fail to login with bad password', () => {
     cy.visit('/');
     loginPage.signIn();
-    loginPage.login(ADMIN_USERNAME, 'foo');
+    credentials().then(({ adminUsername }) => loginPage.login(adminUsername, 'foo'));
     cy.get('ion-toast').shadow().find('.toast-message').contains('Unable to sign in');
   });
 
   it('should login successfully with admin account', () => {
     cy.visit('/');
     loginPage.signIn();
-    loginPage.login(ADMIN_USERNAME, ADMIN_PASSWORD);
+    credentials().then(({ adminUsername, adminPassword }) => loginPage.login(adminUsername, adminPassword));
 
     const welcome = /Welcome, Administrator/;
     cy.get('app-home ion-title').invoke('text').should('match', welcome);
   });
 
   it('should logout successfully', () => {
-    cy.login(USER_USERNAME, USER_PASSWORD);
+    credentials().then(({ username, password }) => cy.login(username, password));
     cy.visit('/tabs/home');
     cy.get('#logout').should('exist');
     loginPage.logout();
