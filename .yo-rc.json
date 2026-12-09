@@ -5,6 +5,7 @@
     "cli": true,
     "creationTimestamp": 1784316589800,
     "defaultCommand": "generate-blueprint",
+    "dynamic": false,
     "entities": [],
     "generators": {
       "app": {
@@ -38,7 +39,7 @@
     },
     "githubWorkflows": true,
     "javascriptBlueprint": true,
-    "jhipsterVersion": "9.2.0",
+    "jhipsterVersion": "9.5.0",
     "js": false,
     "localBlueprint": false,
     "packageJsonType": "module",

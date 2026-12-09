@@ -12,7 +12,14 @@ import { entityFiles, files } from './files.mjs';
 
 export default class extends BaseApplicationGenerator {
   constructor(args, opts, features) {
-    super(args, opts, { ...features, storeBlueprintVersion: true, sbsBlueprint: true, jhipster7Migration: true });
+    // The Ionic app reads and updates the backend next to it, outside this generator's destination root.
+    super(args, opts, {
+      ...features,
+      storeBlueprintVersion: true,
+      sbsBlueprint: true,
+      jhipster7Migration: true,
+      allowDestinationOutsideRoot: true,
+    });
 
     if (this.options.help) return;
 

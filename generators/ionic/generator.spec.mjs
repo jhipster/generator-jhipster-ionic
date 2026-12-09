@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { rmSync } from 'node:fs';
+import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 import { basicHelpers, defaultHelpers as helpers, result } from 'generator-jhipster/testing';
@@ -135,6 +135,8 @@ entity Customer {
             rootTargetDirectory = targetDirectory;
             this.targetDirectory = path.join(targetDirectory, 'backend');
             this.settings.tmpdir = false;
+            // The backend's files stay in memory, but the next run context changes into its folder.
+            mkdirSync(this.targetDirectory, { recursive: true });
           })
           .withSkipWritingPriorities();
 
