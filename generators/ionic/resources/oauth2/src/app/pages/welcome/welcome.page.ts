@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit } from '@angular/core';
 import { NavController, IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/angular/standalone';
 import { TranslateModule } from '@ngx-translate/core';
 import { AuthActions, AuthService, IAuthAction } from 'ionic-appauth';
@@ -8,6 +8,7 @@ import { environment } from '../../../environments/environment';
 const { audience } = environment;
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
   selector: 'app-welcome',
   templateUrl: 'welcome.page.html',
   styleUrls: ['welcome.page.scss'],

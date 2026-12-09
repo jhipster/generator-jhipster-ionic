@@ -45,6 +45,8 @@ import cypress from 'eslint-plugin-cypress';
     processor: angular.processInlineTemplates,
     rules: {
       '@angular-eslint/prefer-inject': 'off',
+      // Components use ChangeDetectionStrategy.Eager until they're converted to signals.
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/component-class-suffix': [
         'error',
         { 'suffixes': ['Page', 'Component'] }

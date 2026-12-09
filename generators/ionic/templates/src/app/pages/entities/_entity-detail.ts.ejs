@@ -16,7 +16,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 -%>
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 <%_ if (anyFieldIsBlobDerived) { _%>
 import { JhiDataUtils } from '#app/services/utils/data-util.service';
@@ -28,6 +28,7 @@ import { TranslateModule } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.Eager,
     selector: 'page-<%= entityFileName %>-detail',
     templateUrl: '<%= entityFileName %>-detail.html',
     standalone: true,

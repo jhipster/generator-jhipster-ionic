@@ -1,6 +1,6 @@
-import { APP_INITIALIZER, ApplicationConfig, NgZone } from '@angular/core';
+import { APP_INITIALIZER, ApplicationConfig, NgZone, provideZoneChangeDetection } from '@angular/core';
 import { PreloadAllModules, RouteReuseStrategy, provideRouter, withPreloading } from '@angular/router';
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { HttpClient } from '@angular/common/http';
 import { importProvidersFrom } from '@angular/core';
 import { Platform, IonicRouteStrategy } from '@ionic/angular';
@@ -28,10 +28,11 @@ const authInitializer = (authConfig: AuthConfigService) => {
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideZoneChangeDetection(),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
     provideIonicAngular(),
     provideRouter(routes, withPreloading(PreloadAllModules)),
-    provideHttpClient(withInterceptors([authInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([authInterceptor])),
     provideTranslateService({
       loader: {
         provide: TranslateLoader,
