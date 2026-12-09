@@ -16,7 +16,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 -%>
-import { USER_USERNAME, USER_PASSWORD } from '../../../support/config';
+import { credentials } from '../../../support/config';
 import {
   <%= entityTsName %>ComponentsPage,
   <%= entityTsName %>DetailPage,
@@ -39,7 +39,7 @@ describe('<%= entityTsName %> entity', () => {
 
   beforeEach(() => {
     <%= entityInstance %> = undefined;
-    cy.login(USER_USERNAME, USER_PASSWORD);
+    credentials().then(({ username, password }) => cy.login(username, password));
   });
 
   describe('navigation test', () => {
