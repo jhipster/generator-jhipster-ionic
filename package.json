@@ -51,7 +51,7 @@
     "ejs-lint": "2.0.1",
     "eslint": "10.6.0",
     "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-prettier": "5.5.6",
+    "eslint-plugin-prettier": "5.5.7",
     "globals": "17.7.0",
     "husky": "8.0.3",
     "jiti": "2.7.0",
