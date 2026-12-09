@@ -59,7 +59,7 @@
     "prettier": "3.9.5",
     "prettier-plugin-packagejson": "3.0.2",
     "vitest": "4.1.10",
-    "yeoman-test": ">=10"
+    "yeoman-test": "11.6.0"
   },
   "engines": {
     "generator-jhipster": "9.2.0",
