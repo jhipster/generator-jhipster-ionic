@@ -39,6 +39,9 @@
     "update-snapshot": "vitest run --update",
     "vitest": "vitest"
   },
+  "overrides": {
+    "@yeoman/adapter": "4.0.3"
+  },
   "dependencies": {
     "chalk": "5.3.0",
     "generator-jhipster": "9.2.0",
