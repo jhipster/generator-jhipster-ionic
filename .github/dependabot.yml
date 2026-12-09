@@ -5,18 +5,27 @@ updates:
     directory: '/'
     schedule:
       interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'America/Denver'
 
   - package-ecosystem: 'npm'
     directory: '/'
     open-pull-requests-limit: 10
     schedule:
       interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'America/Denver'
 
   - package-ecosystem: 'npm'
     directory: '/generators/ionic/resources/base'
     open-pull-requests-limit: 10
     schedule:
       interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'America/Denver'
     groups:
       angular:
         patterns:
