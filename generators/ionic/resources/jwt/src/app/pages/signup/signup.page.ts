@@ -15,7 +15,7 @@ import {
   IonRow,
   IonCol,
   IonButton,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { UserService } from '#app/services/user/user.service';
