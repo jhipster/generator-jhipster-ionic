@@ -6,7 +6,8 @@ import { DEFAULT_IONIC_PATH, IONIC_NAMESPACE } from '../constants.mjs';
 
 export default class extends BaseApplicationGenerator {
   constructor(args, opts, features) {
-    super(args, opts, { ...features, sbsBlueprint: true });
+    // The Ionic app is written next to the backend, outside this generator's destination root.
+    super(args, opts, { ...features, sbsBlueprint: true, allowDestinationOutsideRoot: true });
   }
 
   beforeQueue() {
