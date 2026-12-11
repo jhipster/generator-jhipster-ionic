@@ -67,7 +67,7 @@
     "angular-eslint": "22.8.0",
     "cypress": "16.5.0",
     "eslint": "9.39.5",
-    "eslint-plugin-cypress": "6.4.3",
+    "eslint-plugin-cypress": "7.2.0",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsdoc": "65.7.3",
     "eslint-plugin-prefer-arrow": "1.2.3",
