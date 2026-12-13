@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { NavController, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem } from '@ionic/angular/standalone';
+import { NavController, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem } from '@ionic/angular';
 import { TranslateModule } from '@ngx-translate/core';
 
 @Component({
