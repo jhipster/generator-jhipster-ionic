@@ -65,7 +65,7 @@
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
     "angular-eslint": "22.8.0",
-    "cypress": "16.5.0",
+    "cypress": "16.5.1",
     "eslint": "9.39.5",
     "eslint-plugin-cypress": "6.4.3",
     "eslint-plugin-import": "2.32.0",
