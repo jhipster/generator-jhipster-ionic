@@ -24,7 +24,7 @@ import { JhiDataUtils } from '#app/services/utils/data-util.service';
 import { <%= entityAngularName %> } from './<%= entityFileName %>.model';
 import { <%= entityAngularName %>Service } from './<%= entityFileName %>.service';
 import { NavController, AlertController, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonButton, IonButtons, IonBackButton } from '@ionic/angular';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -32,7 +32,7 @@ import { ActivatedRoute } from '@angular/router';
     selector: 'page-<%= entityFileName %>-detail',
     templateUrl: '<%= entityFileName %>-detail.html',
     standalone: true,
-    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonButton, IonButtons, IonBackButton, TranslateModule, DatePipe],
+    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonButton, IonButtons, IonBackButton, TranslatePipe, DatePipe],
 })
 export class <%= entityAngularName %>DetailPage implements OnInit {
     <%= entityInstance %>: <%= entityAngularName %> = {};

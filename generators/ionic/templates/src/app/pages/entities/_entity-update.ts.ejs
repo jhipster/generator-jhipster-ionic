@@ -35,7 +35,7 @@ import { NavController, Platform, ToastController<% if (anyFieldHasImageContentT
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { <%= entityAngularName %> } from './<%= entityFileName %>.model';
 import { <%= entityAngularName %>Service } from './<%= entityFileName %>.service';
 <%_
@@ -64,7 +64,7 @@ import { <%= uniqueRel.otherEntity.entityAngularName %>, <%= uniqueRel.otherEnti
     selector: 'page-<%= entityFileName %>-update',
     templateUrl: '<%= entityFileName %>-update.html',
     standalone: true,
-    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonInput, IonTextarea, IonSelect, IonSelectOption, IonDatetime, IonCheckbox, IonButton, IonButtons, IonBackButton, IonIcon, ReactiveFormsModule, TranslateModule],
+    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonInput, IonTextarea, IonSelect, IonSelectOption, IonDatetime, IonCheckbox, IonButton, IonButtons, IonBackButton, IonIcon, ReactiveFormsModule, TranslatePipe],
 })
 export class <%= entityAngularName %>UpdatePage implements OnInit {
 

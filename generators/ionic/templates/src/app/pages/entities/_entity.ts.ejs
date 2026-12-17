@@ -21,7 +21,7 @@ import { DatePipe } from '@angular/common';
 import { NavController, ToastController, Platform, IonItemSliding, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonLabel, IonItemOptions, IonItemOption, IonIcon, IonFab, IonFabButton, IonRefresher, IonRefresherContent, IonText, IonButtons, IonBackButton<%_ if (anyFieldHasImageContentType) { _%>, IonAvatar<%_ } _%> } from '@ionic/angular';
 import { filter, map } from 'rxjs/operators';
 import { HttpResponse } from '@angular/common/http';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 <%_ if (anyFieldIsBlobDerived) { _%>
 import { JhiDataUtils } from '#app/services/utils/data-util.service';
 <%_ } _%>
@@ -33,7 +33,7 @@ import { <%= entityAngularName %>Service } from './<%= entityFileName %>.service
     selector: 'page-<%= entityFileName %>',
     templateUrl: '<%= entityFileName %>.html',
     standalone: true,
-    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItemSliding, IonItem, IonLabel, IonItemOptions, IonItemOption, IonIcon, IonFab, IonFabButton, IonRefresher, IonRefresherContent, IonText, IonButtons, IonBackButton<%_ if (anyFieldHasImageContentType) { _%>, IonAvatar<%_ } _%>, TranslateModule, DatePipe],
+    imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItemSliding, IonItem, IonLabel, IonItemOptions, IonItemOption, IonIcon, IonFab, IonFabButton, IonRefresher, IonRefresherContent, IonText, IonButtons, IonBackButton<%_ if (anyFieldHasImageContentType) { _%>, IonAvatar<%_ } _%>, TranslatePipe, DatePipe],
 })
 export class <%= entityAngularName %>Page {
     <%= entityInstancePlural %>: <%= entityAngularName %>[];
