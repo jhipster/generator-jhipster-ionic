@@ -17,7 +17,7 @@
  limitations under the License.
 -%>
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -43,9 +43,10 @@ const activatedRouteMock = ({ data: of({ data: entityMock }) } as any) as Activa
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [<%= entityAngularName %>UpdatePage, TranslateModule.forRoot()],
+      imports: [<%= entityAngularName %>UpdatePage],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
+        provideTranslateService(),
         { provide: ActivatedRoute, useValue: activatedRouteMock },
         { provide: UserService, useValue:  userServiceMock },
         provideHttpClient(withInterceptorsFromDi()),

@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { Platform } from '@ionic/angular';
 import { Capacitor } from '@capacitor/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { provideRouter } from '@angular/router';
 
 import { AppComponent } from './app.component';
@@ -22,9 +22,9 @@ describe('AppComponent', () => {
     platformSpy.backButton = { subscribeWithPriority: vi.fn() };
 
     TestBed.configureTestingModule({
-      imports: [AppComponent, TranslateModule.forRoot()],
+      imports: [AppComponent],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
-      providers: [{ provide: Platform, useValue: platformSpy }, provideRouter([])],
+      providers: [provideTranslateService(), { provide: Platform, useValue: platformSpy }, provideRouter([])],
     }).compileComponents();
   });
 

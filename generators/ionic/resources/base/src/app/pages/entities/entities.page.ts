@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { NavController, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem } from '@ionic/angular';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -8,7 +8,7 @@ import { TranslateModule } from '@ngx-translate/core';
   templateUrl: 'entities.page.html',
   styleUrls: ['entities.page.scss'],
   standalone: true,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, TranslateModule],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, TranslatePipe],
 })
 export class EntitiesPage {
   entities: any[] = [

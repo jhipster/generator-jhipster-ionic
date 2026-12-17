@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { NavController, IonHeader, IonToolbar, IonTitle, IonContent, IonButton } from '@ionic/angular';
 import { RouterLink } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AccountService } from '#app/services/auth/account.service';
 
 @Component({
@@ -10,7 +10,7 @@ import { AccountService } from '#app/services/auth/account.service';
   templateUrl: 'welcome.page.html',
   styleUrls: ['welcome.page.scss'],
   standalone: true,
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, RouterLink, TranslateModule],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButton, RouterLink, TranslatePipe],
 })
 export class WelcomePage implements OnInit {
   constructor(

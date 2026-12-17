@@ -18,7 +18,7 @@ import {
   IonButton,
 } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LoginService } from '#app/services/login/login.service';
 
 @Component({
@@ -43,7 +43,7 @@ import { LoginService } from '#app/services/login/login.service';
     IonCol,
     IonButton,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class LoginPage implements OnInit {

@@ -1,5 +1,5 @@
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { IonicStorageModule } from '@ionic/storage-angular';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
@@ -20,9 +20,10 @@ describe('WelcomePage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [WelcomePage, TranslateModule.forRoot(), IonicStorageModule.forRoot()],
+      imports: [WelcomePage, IonicStorageModule.forRoot()],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
+        provideTranslateService(),
         { provide: AuthService, useValue: mockAuthService },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),

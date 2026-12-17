@@ -17,7 +17,7 @@
  limitations under the License.
 -%>
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
@@ -37,9 +37,10 @@ describe('<%= entityAngularName %>DetailPage', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [<%= entityAngularName %>DetailPage, TranslateModule.forRoot()],
+      imports: [<%= entityAngularName %>DetailPage],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
+        provideTranslateService(),
         { provide: ActivatedRoute, useValue: activatedRouteMock },
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),

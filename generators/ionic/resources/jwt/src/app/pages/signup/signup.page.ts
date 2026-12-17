@@ -17,7 +17,7 @@ import {
   IonButton,
 } from '@ionic/angular';
 import { FormsModule } from '@angular/forms';
-import { TranslateModule, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UserService } from '#app/services/user/user.service';
 
 @Component({
@@ -41,7 +41,7 @@ import { UserService } from '#app/services/user/user.service';
     IonCol,
     IonButton,
     FormsModule,
-    TranslateModule,
+    TranslatePipe,
   ],
 })
 export class SignupPage {

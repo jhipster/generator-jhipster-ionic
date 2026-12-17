@@ -7,7 +7,7 @@ import { provideRouter } from '@angular/router';
 import { Platform } from '@ionic/angular';
 import { IonicStorageModule } from '@ionic/storage-angular';
 import { Capacitor } from '@capacitor/core';
-import { TranslateModule } from '@ngx-translate/core';
+import { provideTranslateService } from '@ngx-translate/core';
 import { AuthService } from 'ionic-appauth';
 
 import { AppComponent } from './app.component';
@@ -28,9 +28,10 @@ describe('AppComponent', () => {
     authServiceSpy = createSpyObj('AuthService', [{ init: Promise.resolve() }]);
 
     TestBed.configureTestingModule({
-      imports: [AppComponent, TranslateModule.forRoot(), IonicStorageModule.forRoot()],
+      imports: [AppComponent, IonicStorageModule.forRoot()],
       schemas: [CUSTOM_ELEMENTS_SCHEMA],
       providers: [
+        provideTranslateService(),
         { provide: Platform, useValue: platformSpy },
         { provide: AuthService, useValue: authServiceSpy },
         provideHttpClient(withInterceptorsFromDi()),

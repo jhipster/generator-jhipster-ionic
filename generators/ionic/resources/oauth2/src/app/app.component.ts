@@ -48,7 +48,7 @@ export class AppComponent {
     const enLang = 'en';
 
     // Set the default language for translation strings, and the current language.
-    this.translate.setDefaultLang(enLang);
+    this.translate.setFallbackLang(enLang);
 
     if (this.translate.getBrowserLang() !== undefined) {
       this.translate.use(this.translate.getBrowserLang());
