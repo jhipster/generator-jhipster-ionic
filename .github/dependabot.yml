@@ -21,6 +21,10 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/generators/ionic/resources/base'
     open-pull-requests-limit: 10
+    ignore:
+      # Angular 22 requires TypeScript >=6.0 <6.1
+      - dependency-name: 'typescript'
+        versions: ['>=6.1']
     schedule:
       interval: 'weekly'
       day: 'monday'
